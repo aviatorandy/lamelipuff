@@ -63,33 +63,35 @@ h2 { font-size: clamp(4rem, 5.8vw, 7rem); }
 .split .center { align-items: center; }
 .split .center p:not(.logo) { max-width: 19em; text-wrap: balance; }
 
-.hero .copy { gap: 1.6rem; }
+.split.hero { grid-template-columns: 55fr 45fr; }
+.split.hero .photo { align-self: center; margin-top: min(5.6vw, 6.7rem); }
+.split.hero .photo img { position: static; height: auto; }
+.hero .copy { gap: 1.6rem; padding: 4rem clamp(1rem, 2vw, 3rem); }
 .hero .logo { margin-bottom: clamp(1rem, 6vw, 6rem); }
 .hero .button { margin-top: 1.5rem; }
-.hero .photo img { object-position: 88% 50%; }
 
 .finds header { padding: clamp(4rem, 6.4vw, 7rem) 1rem clamp(2.5rem, 4.4vw, 5rem); }
 .finds header p { margin-top: .4em; text-wrap: balance; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); }
-.gallery figure { position: relative; aspect-ratio: 455 / 618; overflow: hidden; }
+.gallery figure { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
 .gallery figcaption {
   position: absolute;
-  bottom: 6.3%;
-  left: 50%;
-  width: 62%;
-  padding: .75em .5em;
+  /* Sized to cover the labels painted into the shoes and accessories artwork. */
+  top: 84%;
+  left: 18%;
+  display: grid;
+  place-items: center;
+  width: 64.5%;
+  height: 11%;
   border-radius: 99px;
   background: #fff;
   font-size: .9em;
   line-height: 1.1;
   letter-spacing: -.02em;
-  text-align: center;
-  transform: translateX(-50%);
 }
 
 .styled .copy { gap: clamp(1.5rem, 2.8vw, 3rem); }
 .styled .button { margin-top: 1.5rem; }
-.styled img { object-position: 50% 16%; }
 
 .events {
   display: flex;
@@ -116,8 +118,7 @@ h2 { font-size: clamp(4rem, 5.8vw, 7rem); }
 }
 .ticket strong { display: block; width: min-content; margin: 0 auto .1em; font-size: 2.6em; line-height: .95; letter-spacing: .02em; }
 
-.shop { min-height: min(51.2vw, 980px); }
-.shop .copy { padding-left: clamp(1rem, 7.3vw, 9rem); }
+.shop { display: flex; align-items: center; min-height: min(51.2vw, 980px); padding: 4rem clamp(1rem, 7.3vw, 9rem); }
 .shop ol { margin-top: 1em; padding-left: 1.5em; line-height: 1.5; }
 .shop dl { display: grid; grid-template-columns: max-content 1fr; gap: 1em 2.4em; margin-top: 3.5em; line-height: 1.25; }
 .shop dt { color: var(--orange); }
@@ -127,17 +128,17 @@ h2 { font-size: clamp(4rem, 5.8vw, 7rem); }
 
 @media (max-width: 760px) {
   .split { display: flex; flex-direction: column; min-height: 0; }
-  .split .photo { margin: 0 1rem; }
+  .split .photo, .split.hero .photo { align-self: stretch; margin: 0 1rem; }
   .split .photo img { position: static; height: auto; }
   .split .copy { padding: 2rem 1rem; }
-  .hero .photo img { aspect-ratio: 358 / 403; }
+  .split.hero .photo { margin: 1rem 1rem 0; }
   .hero .copy { gap: 1rem; padding: 1.5rem 1rem 3rem; }
   .hero .logo { margin-bottom: 1.5rem; }
   .gallery { grid-template-columns: 1fr; gap: 1rem; padding: 0 1rem; }
   .styled .copy { padding: 3rem 1rem 2rem; }
   .events { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2.5rem; padding: 6rem 1rem; }
   .ticket { align-self: center; }
-  .shop .copy { padding: 3rem 1rem 2rem; }
+  .shop { padding: 3rem 1rem; }
   .shop dl { margin-top: 1.8em; }
 }
 
