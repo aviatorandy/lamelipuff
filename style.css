@@ -72,23 +72,9 @@ h2 { font-size: clamp(4rem, 5.8vw, 7rem); }
 
 .finds header { padding: clamp(4rem, 6.4vw, 7rem) 1rem clamp(2.5rem, 4.4vw, 5rem); }
 .finds header p { margin-top: .4em; text-wrap: balance; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); }
-.gallery figure { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
-.gallery figcaption {
-  position: absolute;
-  /* Sized to cover the labels painted into the shoes and accessories artwork. */
-  top: 84%;
-  left: 18%;
-  display: grid;
-  place-items: center;
-  width: 64.5%;
-  height: 11%;
-  border-radius: 99px;
-  background: #fff;
-  font-size: .9em;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-}
+/* One picture cut at its panel lines, so the panels can stack on phones. */
+.gallery { display: grid; grid-template-columns: 553fr 560fr 552fr; aspect-ratio: 1665 / 735; }
+.gallery img { min-height: 0; }
 
 .styled .copy { gap: clamp(1.5rem, 2.8vw, 3rem); }
 .styled .button { margin-top: 1.5rem; }
@@ -134,7 +120,8 @@ h2 { font-size: clamp(4rem, 5.8vw, 7rem); }
   .split.hero .photo { margin: 1rem 1rem 0; }
   .hero .copy { gap: 1rem; padding: 1.5rem 1rem 3rem; }
   .hero .logo { margin-bottom: 1.5rem; }
-  .gallery { grid-template-columns: 1fr; gap: 1rem; padding: 0 1rem; }
+  .gallery { grid-template-columns: 1fr; gap: 1rem; padding: 0 1rem; aspect-ratio: auto; }
+  .gallery img { height: auto; }
   .styled .copy { padding: 3rem 1rem 2rem; }
   .events { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2.5rem; padding: 6rem 1rem; }
   .ticket { align-self: center; }
